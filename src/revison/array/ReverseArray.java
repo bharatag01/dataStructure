@@ -4,6 +4,7 @@
  * Time    : O(n)   Space: O(1)
  * Edge    : null, empty, 1 element, even and odd length
  * Mistake : used left == right as stop condition; correct is left < right
+ Brute force- take the elements from last and go till 0 and put in second array 
  */
 
 import java.util.Objects;
