@@ -1,3 +1,12 @@
+/*
+ * Problem : Insert interval into a sorted, non-overlapping list and merge
+ * Pattern : Before / overlapping / after, with early return once an interval starts after the new one ends
+ * Time    : O(n)   Space: O(n) for output
+ * Edge    : empty list, before all, after all, swallows all, touching endpoints
+ * Mistakes: typo "pulic" (three times); merge[][] instead of int[]; missing ")" on Math.min/max;
+ *           returned the list without toArray; no import for ArrayList
+ */
+
 import java.util.*;
 
 public int[][] insertInterval(int[][] intervals, int[] newInterval) {
