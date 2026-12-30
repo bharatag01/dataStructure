@@ -1,0 +1,66 @@
+/*
+in push operation always add elements in queue 1 
+but in pop operation remove n-1 elements and add in queue 2 and then remove last element from queue 1 
+after that swap q1 and q2 for every pop operation
+and in top will add all n elements in queue 2 similarly as pop and return the nth element.
+check nikhil lohia you tube for more explaination
+*/
+
+class MyStack {
+
+    private Queue<Integer> q1;
+    private Queue<Integer> q2;
+    
+    public MyStack() {
+        
+        q1=new LinkedList();
+        q2=new LinkedList();
+    }
+    
+    public void push(int x) {
+        q1.add(x);
+    }
+    
+    public int pop() {
+            int n=q1.size();
+            for(int i=0;i<n-1;i++)
+            {
+                int element=q1.remove();
+                q2.add(element);
+            }
+            int x=q1.remove();
+            Queue<Integer> temp =q1;
+            q1=q2;
+            q2=temp;
+        return x;
+    }
+    
+    public int top() {
+            int n=q1.size();
+            for(int i=0;i<n-1;i++)
+            {
+                int element=q1.remove();
+                q2.add(element);
+            }
+            int x=q1.remove();
+            q2.add(x);
+            Queue<Integer> temp =q1;
+            q1=q2;
+            q2=temp;
+            return x;
+            
+        }
+    
+    public boolean empty() {
+        return q1.isEmpty() && q2.isEmpty();
+    }
+}
+
+/**
+ * Your MyStack object will be instantiated and called as such:
+ * MyStack obj = new MyStack();
+ * obj.push(x);
+ * int param_2 = obj.pop();
+ * int param_3 = obj.top();
+ * boolean param_4 = obj.empty();
+ */
