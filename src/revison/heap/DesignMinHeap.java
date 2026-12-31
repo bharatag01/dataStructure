@@ -2,7 +2,7 @@
 insert method
 children index = 2*i+1, 2*i+2 
 parent index =(i-1)/2
-idea is insert at last index and then keep swapping till parent if heap porperty not maintain
+idea is insert at last index and then do the heapify -keep swapping till parent if heap porperty not maintain
 */
 
 public class DesignMinHeap
