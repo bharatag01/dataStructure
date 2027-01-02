@@ -1,0 +1,33 @@
+/*
+Given a list containing head pointers of N sorted linked lists.
+need to use comparator also, This creates a min-heap of nodes. The lambda tells it to order nodes by val, so poll() always returns the smallest one.
+we need to skip empty List also and took dummy node also.
+TC-NlogK and SC- K
+*/
+
+public class Solution {
+    public ListNode mergeKLists(ArrayList<ListNode> a) {
+
+       ListNode dummy=new ListNode(0);
+       ListNode tail=dummy;
+    
+    PriorityQueue<ListNode> pq=new PriorityQueue<>((c,d)->c.val-d.val);
+    for(ListNode node:a)
+    {
+        if(node!=null)
+        {
+            pq.add(node);
+        }
+    }
+    
+    while(pq.size()>0)//3
+    {
+     tail.next=pq.poll();//3
+     tail=tail.next;
+     if(tail.next!=null)
+     pq.add(tail.next);//4 8 10
+    }
+
+   return dummy.next;
+    }
+}
